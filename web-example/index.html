@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warframe Overwolf Bridge Viewer</title>
+    <style>
+      body {
+        margin: 0;
+        font: 14px/1.45 system-ui, sans-serif;
+        background: #111;
+        color: #eee;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      pre {
+        overflow: auto;
+        padding: 16px;
+        background: #1d1d1d;
+        border: 1px solid #333;
+      }
+
+      .status {
+        margin-bottom: 16px;
+        color: #a8d5ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Warframe Overwolf Bridge Viewer</h1>
+      <div class="status" id="status">Connecting...</div>
+      <pre id="output">{}</pre>
+    </main>
+
+    <script>
+      const statusEl = document.querySelector("#status");
+      const outputEl = document.querySelector("#output");
+      const source = new EventSource("http://127.0.0.1:39775/events");
+
+      source.addEventListener("snapshot", (event) => {
+        statusEl.textContent = "Connected. Received snapshot.";
+        outputEl.textContent = JSON.stringify(JSON.parse(event.data).payload, null, 2);
+      });
+
+      source.addEventListener("message", async () => {
+        statusEl.textContent = `Connected. Last update: ${new Date().toLocaleTimeString()}`;
+        const snapshot = await fetch("http://127.0.0.1:39775/snapshot").then((res) => res.json());
+        outputEl.textContent = JSON.stringify(snapshot, null, 2);
+      });
+
+      source.onerror = () => {
+        statusEl.textContent = "Disconnected. Is the relay running?";
+      };
+    </script>
+  </body>
+</html>

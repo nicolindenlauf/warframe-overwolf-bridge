@@ -1,0 +1,44 @@
+{
+  "manifest_version": 1,
+  "type": "WebApp",
+  "meta": {
+    "name": "Warframe GEP Forwarder",
+    "version": "0.1.0",
+    "minimum-overwolf-version": "0.260.0",
+    "author": "nicol",
+    "icon": "IconMouseOver.png",
+    "icon_gray": "IconMouseNormal.png",
+    "description": "Local development app that forwards Warframe Overwolf Game Events Provider data to a localhost relay."
+  },
+  "permissions": [
+    "GameInfo"
+  ],
+  "data": {
+    "start_window": "background",
+    "windows": {
+      "background": {
+        "file": "background.html",
+        "is_background_page": true
+      }
+    },
+    "game_events": [
+      8954
+    ],
+    "game_targeting": {
+      "type": "dedicated",
+      "game_ids": [
+        8954
+      ]
+    },
+    "launch_events": [
+      {
+        "event": "GameLaunch",
+        "event_data": {
+          "game_ids": [
+            8954
+          ]
+        }
+      }
+    ]
+  }
+}

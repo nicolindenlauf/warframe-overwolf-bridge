@@ -1,0 +1,13 @@
+{
+  "name": "warframe-overwolf-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node relay/server.mjs",
+    "relay": "node relay/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
